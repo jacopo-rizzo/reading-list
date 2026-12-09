@@ -1,0 +1,38 @@
+# Fills in details for papers added on the site from links a browser cannot
+# read (IACR ePrint and other web pages). Runs whenever papers.json changes.
+name: Fill in paper details
+
+on:
+  push:
+    paths: [papers.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fill-in-papers
+  cancel-in-progress: false
+
+jobs:
+  fill-in:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fill in pending papers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The list may change again while this runs, so start from the latest copy and retry.
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            node scripts/resolve-pending.js
+            if git diff --quiet papers.json; then exit 0; fi
+            git commit -am "Fill in paper details"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1

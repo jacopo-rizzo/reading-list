@@ -1,0 +1,816 @@
+{
+  "categories": [
+    "Crypto",
+    "Crypto × AI safety",
+    "Safety",
+    "ML",
+    "RL",
+    "TCS"
+  ],
+  "topics": {
+    "Crypto × AI safety": [
+      "Backdoors",
+      "Watermarking",
+      "Steganography & collusion",
+      "Verifiable ML",
+      "Impossibility results"
+    ],
+    "TCS": [
+      "Fine-grained complexity & ETH",
+      "Complexity",
+      "PCPs & hardness of approximation",
+      "Pseudorandomness",
+      "Algorithms",
+      "Learning theory"
+    ],
+    "ML": [
+      "Deception & scheming",
+      "Adversarial robustness",
+      "Interpretability",
+      "Extraction & model stealing"
+    ],
+    "RL": [],
+    "Crypto": [
+      "iO & obfuscation",
+      "Foundations",
+      "Proofs & SNARGs",
+      "Secure computation",
+      "Lattices & FHE"
+    ],
+    "Safety": [
+      "Foundations",
+      "Debate",
+      "Control",
+      "Heuristic arguments",
+      "Interpretability",
+      "Adversarial robustness"
+    ]
+  },
+  "papers": [
+    {
+      "id": "539eeb8d-52eb-4bac-af1d-21460edf28a7",
+      "title": "The Exponential Time Hypothesis is False",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "venue": "Preprint, not yet peer reviewed",
+      "source": {
+        "type": "url",
+        "id": "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"
+      },
+      "url": "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+      "pdf": "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+      "categories": [],
+      "category": "TCS",
+      "tags": [],
+      "status": "queue",
+      "starred": true,
+      "notes": "",
+      "topic": "Fine-grained complexity & ETH",
+      "added": "2026-12-09T06:07:58.186Z",
+      "started": "2026-12-09T06:54:04.198Z"
+    },
+    {
+      "id": "9270e1f4-5b33-4818-a1d2-c515c171c820",
+      "title": "Undetectable Conversations Between AI Agents via Pseudorandom Noise-Resilient Key Exchange",
+      "authors": [
+        "Vinod Vaikuntanathan",
+        "Or Zamir"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2604.04757"
+      },
+      "url": "https://arxiv.org/abs/2604.04757",
+      "pdf": "https://arxiv.org/pdf/2604.04757",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "queue",
+      "starred": true,
+      "notes": "",
+      "added": "2026-12-09T05:22:56.073Z",
+      "started": "2026-12-09T05:23:18.289Z",
+      "topic": "Steganography & collusion"
+    },
+    {
+      "id": "c3d2b1f8-1524-4978-b14c-0521b81efd5e",
+      "title": "How to Use Indistinguishability Obfuscation: Deniable Encryption, and More",
+      "authors": [
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2013,
+      "venue": "ePrint",
+      "source": {
+        "type": "eprint",
+        "id": "2013/454"
+      },
+      "url": "https://eprint.iacr.org/2013/454",
+      "pdf": "https://eprint.iacr.org/2013/454.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "tags": [],
+      "status": "queue",
+      "notes": "",
+      "added": "2026-12-09T05:22:56.072Z",
+      "topic": "iO & obfuscation",
+      "starred": false
+    },
+    {
+      "id": "e1bdca7f-c615-4497-b958-10b5947c7610",
+      "title": "Indistinguishability Obfuscation from Well-Founded Assumptions",
+      "authors": [
+        "Aayush Jain",
+        "Huijia Lin",
+        "Amit Sahai"
+      ],
+      "year": 2020,
+      "venue": "ePrint",
+      "source": {
+        "type": "eprint",
+        "id": "2020/1003"
+      },
+      "url": "https://eprint.iacr.org/2020/1003",
+      "pdf": "https://eprint.iacr.org/2020/1003.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:56.071Z",
+      "topic": "iO & obfuscation"
+    },
+    {
+      "id": "f7399cd7-8cea-4d80-8777-dc784dcf3611",
+      "title": "On the (Im)possibility of Obfuscating Programs",
+      "authors": [
+        "Boaz Barak",
+        "Oded Goldreich",
+        "Russell Impagliazzo",
+        "Steven Rudich",
+        "Amit Sahai",
+        "Salil Vadhan",
+        "Ke Yang"
+      ],
+      "year": 2001,
+      "venue": "ePrint",
+      "source": {
+        "type": "eprint",
+        "id": "2001/069"
+      },
+      "url": "https://eprint.iacr.org/2001/069",
+      "pdf": "https://www.boazbarak.org/Papers/obfuscate.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "tags": [],
+      "status": "queue",
+      "starred": true,
+      "notes": "",
+      "added": "2026-12-09T05:22:56.070Z",
+      "topic": "iO & obfuscation"
+    },
+    {
+      "id": "b18a1447-9a07-4b30-81b0-8bdddc1c79de",
+      "title": "Planting Undetectable Backdoors in Machine Learning Models",
+      "authors": [
+        "Shafi Goldwasser",
+        "Michael P. Kim",
+        "Vinod Vaikuntanathan",
+        "Or Zamir"
+      ],
+      "year": 2022,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2204.06974"
+      },
+      "url": "https://arxiv.org/abs/2204.06974",
+      "pdf": "https://arxiv.org/pdf/2204.06974",
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "done",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:51.070Z",
+      "topic": "Backdoors",
+      "finished": "2026-12-09T06:10:17.366Z"
+    },
+    {
+      "id": "d9ddf1d6-639b-4b08-8ed5-27307e26c6e5",
+      "title": "Undetectable Watermarks for Language Models",
+      "authors": [
+        "Miranda Christ",
+        "Sam Gunn",
+        "Or Zamir"
+      ],
+      "year": 2023,
+      "venue": "ePrint",
+      "source": {
+        "type": "eprint",
+        "id": "2023/763"
+      },
+      "url": "https://eprint.iacr.org/2023/763",
+      "pdf": "https://eprint.iacr.org/2023/763.pdf",
+      "categories": [],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "done",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:50.070Z",
+      "topic": "Watermarking",
+      "finished": "2026-12-09T06:10:18.483Z"
+    },
+    {
+      "id": "4b6c0928-4c69-4320-b031-36ad18c9dc09",
+      "title": "Pseudorandom Error-Correcting Codes",
+      "authors": [
+        "Miranda Christ",
+        "Sam Gunn"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2402.09370"
+      },
+      "url": "https://arxiv.org/abs/2402.09370",
+      "pdf": "https://arxiv.org/pdf/2402.09370",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "done",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:49.070Z",
+      "topic": "Watermarking",
+      "finished": "2026-12-09T06:10:18.910Z"
+    },
+    {
+      "id": "abfef077-aa2c-4bab-9506-ca1de7ff49a9",
+      "title": "Watermarks in the Sand: Impossibility of Strong Watermarking for Generative Models",
+      "authors": [
+        "Hanlin Zhang",
+        "Benjamin L. Edelman",
+        "Danilo Francati",
+        "Daniele Venturi",
+        "Giuseppe Ateniese",
+        "Boaz Barak"
+      ],
+      "year": 2023,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2311.04378"
+      },
+      "url": "https://arxiv.org/abs/2311.04378",
+      "pdf": "https://arxiv.org/pdf/2311.04378",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "done",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:48.070Z",
+      "topic": "Watermarking",
+      "finished": "2026-12-09T06:10:19.418Z"
+    },
+    {
+      "id": "5c184cee-e06a-4519-97cb-b48111600b1a",
+      "title": "Oblivious Defense in ML Models: Backdoor Removal without Detection",
+      "authors": [
+        "Shafi Goldwasser",
+        "Jonathan Shafer",
+        "Neekon Vafa",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2411.03279"
+      },
+      "url": "https://arxiv.org/abs/2411.03279",
+      "pdf": "https://arxiv.org/pdf/2411.03279",
+      "categories": [
+        "cs.LG",
+        "cs.CC",
+        "cs.CR"
+      ],
+      "category": "Crypto × AI safety",
+      "tags": [],
+      "status": "done",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:47.070Z",
+      "topic": "Backdoors",
+      "finished": "2026-12-09T06:10:20.342Z"
+    },
+    {
+      "id": "8a200df6-7cb6-445f-b898-d9655d5f007e",
+      "title": "Refusal in Language Models Is Mediated by a Single Direction",
+      "authors": [
+        "Andy Arditi",
+        "Oscar Obeso",
+        "Aaquib Syed",
+        "Daniel Paleka",
+        "Nina Panickssery",
+        "Wes Gurnee",
+        "Neel Nanda"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2406.11717"
+      },
+      "url": "https://arxiv.org/abs/2406.11717",
+      "pdf": "https://arxiv.org/pdf/2406.11717",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "category": "Safety",
+      "topic": "Interpretability",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:27:56.893Z"
+    },
+    {
+      "id": "d5479d81-60df-478a-964a-b29080b7ae5b",
+      "title": "Proximal Policy Optimization Algorithms",
+      "authors": [
+        "John Schulman",
+        "Filip Wolski",
+        "Prafulla Dhariwal",
+        "Alec Radford",
+        "Oleg Klimov"
+      ],
+      "year": 2017,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "1707.06347"
+      },
+      "url": "https://arxiv.org/abs/1707.06347",
+      "pdf": "https://arxiv.org/pdf/1707.06347",
+      "categories": [
+        "cs.LG"
+      ],
+      "category": "RL",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:09.902Z"
+    },
+    {
+      "id": "39731d3c-35a9-4906-ac9d-28f4aeffc922",
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "authors": [
+        "Volodymyr Mnih",
+        "Koray Kavukcuoglu",
+        "David Silver",
+        "Alex Graves",
+        "Ioannis Antonoglou",
+        "Daan Wierstra",
+        "Martin Riedmiller"
+      ],
+      "year": 2013,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "1312.5602"
+      },
+      "url": "https://arxiv.org/abs/1312.5602",
+      "pdf": "https://arxiv.org/pdf/1312.5602",
+      "categories": [
+        "cs.LG"
+      ],
+      "category": "RL",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:06.666Z"
+    },
+    {
+      "id": "38bb41e8-f31b-41e9-b3ae-6c3475a44a58",
+      "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "authors": [
+        "David Silver",
+        "Thomas Hubert",
+        "Julian Schrittwieser",
+        "Ioannis Antonoglou",
+        "Matthew Lai",
+        "Arthur Guez",
+        "Marc Lanctot",
+        "Laurent Sifre",
+        "Dharshan Kumaran",
+        "Thore Graepel",
+        "Timothy Lillicrap",
+        "Karen Simonyan",
+        "Demis Hassabis"
+      ],
+      "year": 2017,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "1712.01815"
+      },
+      "url": "https://arxiv.org/abs/1712.01815",
+      "pdf": "https://arxiv.org/pdf/1712.01815",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "category": "RL",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:13.141Z"
+    },
+    {
+      "id": "528bf54c-1cde-47a2-97bb-a446e8d1f8cf",
+      "title": "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO",
+      "authors": [
+        "Logan Engstrom",
+        "Andrew Ilyas",
+        "Shibani Santurkar",
+        "Dimitris Tsipras",
+        "Firdaus Janoos",
+        "Larry Rudolph",
+        "Aleksander Madry"
+      ],
+      "year": 2020,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2005.12729"
+      },
+      "url": "https://arxiv.org/abs/2005.12729",
+      "pdf": "https://arxiv.org/pdf/2005.12729",
+      "categories": [
+        "cs.LG",
+        "cs.RO",
+        "stat.ML"
+      ],
+      "category": "RL",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:16.383Z"
+    },
+    {
+      "id": "0a13ac44-9896-4ef8-b3b9-93392f027511",
+      "title": "R1-Reward: Training Multimodal Reward Model Through Stable Reinforcement Learning",
+      "authors": [
+        "Yi-Fan Zhang",
+        "Xingyu Lu",
+        "Xiao Hu",
+        "Chaoyou Fu",
+        "Bin Wen",
+        "Tianke Zhang",
+        "Changyi Liu",
+        "Kaiyu Jiang",
+        "Kaibing Chen",
+        "Kaiyu Tang",
+        "Haojie Ding",
+        "Jiankang Chen",
+        "Fan Yang",
+        "Zhang Zhang",
+        "Tingting Gao",
+        "Liang Wang"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2505.02835"
+      },
+      "url": "https://arxiv.org/abs/2505.02835",
+      "pdf": "https://arxiv.org/pdf/2505.02835",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "category": "RL",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:51:46.573Z"
+    },
+    {
+      "id": "14794e7c-04cb-4811-b088-c84aa3e90935",
+      "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
+      "authors": [
+        "Milad Nasr",
+        "Nicholas Carlini",
+        "Chawin Sitawarin",
+        "Sander V. Schulhoff",
+        "Jamie Hayes",
+        "Michael Ilie",
+        "Juliette Pluto",
+        "Shuang Song",
+        "Harsh Chaudhari",
+        "Ilia Shumailov",
+        "Abhradeep Thakurta",
+        "Kai Yuanqing Xiao",
+        "Andreas Terzis",
+        "Florian Tramèr"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2510.09023"
+      },
+      "url": "https://arxiv.org/abs/2510.09023",
+      "pdf": "https://arxiv.org/pdf/2510.09023",
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "category": "Safety",
+      "topic": "Adversarial robustness",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:29:35.458Z"
+    },
+    {
+      "id": "7e37cd79-b998-4df0-b816-22324f0ef60d",
+      "title": "How to Generate and Exchange Secrets",
+      "authors": [
+        "Andrew Chi-Chih Yao"
+      ],
+      "year": 1986,
+      "venue": "FOCS 1986",
+      "source": {
+        "type": "doi",
+        "id": "10.1109/sfcs.1986.25"
+      },
+      "url": "https://doi.org/10.1109/sfcs.1986.25",
+      "pdf": "",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Secure computation",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:02.472Z"
+    },
+    {
+      "id": "8d830c33-b6d0-490b-a6e2-7876ed07cb54",
+      "title": "Limits on the Provable Consequences of One-Way Permutations",
+      "authors": [
+        "Russell Impagliazzo",
+        "Steven Rudich"
+      ],
+      "year": 1989,
+      "venue": "STOC 1989",
+      "source": {
+        "type": "doi",
+        "id": "10.1145/73007.73012"
+      },
+      "url": "https://doi.org/10.1145/73007.73012",
+      "pdf": "https://dl.acm.org/doi/pdf/10.1145/73007.73012",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Foundations",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:00.186Z"
+    },
+    {
+      "id": "4fb24a73-ec14-4979-a6b0-55436fe74912",
+      "title": "A Personal View of Average-Case Complexity",
+      "authors": [
+        "Russell Impagliazzo"
+      ],
+      "year": 1995,
+      "venue": "Structure in Complexity Theory 1995",
+      "source": {
+        "type": "doi",
+        "id": "10.1109/sct.1995.514853"
+      },
+      "url": "https://doi.org/10.1109/sct.1995.514853",
+      "pdf": "https://www.karlin.mff.cuni.cz/~krajicek/ri5svetu.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Foundations",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:27:57.395Z"
+    },
+    {
+      "id": "1948a35b-36b2-42e9-a95d-622e97dc867e",
+      "title": "Generating Hard Instances of Lattice Problems",
+      "authors": [
+        "Miklós Ajtai"
+      ],
+      "year": 1996,
+      "venue": "STOC 1996",
+      "source": {
+        "type": "doi",
+        "id": "10.1145/237814.237838"
+      },
+      "url": "https://doi.org/10.1145/237814.237838",
+      "pdf": "https://dl.acm.org/doi/pdf/10.1145/237814.237838",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Lattices & FHE",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:28:03.379Z"
+    },
+    {
+      "id": "fb38e31e-36e9-48f0-821e-f1a57bbf734e",
+      "title": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography",
+      "authors": [
+        "Oded Regev"
+      ],
+      "year": 2009,
+      "venue": "Journal of the ACM",
+      "source": {
+        "type": "doi",
+        "id": "10.1145/1568318.1568324"
+      },
+      "url": "https://doi.org/10.1145/1568318.1568324",
+      "pdf": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:54.070Z",
+      "topic": "Lattices & FHE"
+    },
+    {
+      "id": "2fa69f54-cb1b-4ed9-9fe8-85eacca2b6db",
+      "title": "Fully Homomorphic Encryption Using Ideal Lattices",
+      "authors": [
+        "Craig Gentry"
+      ],
+      "year": 2009,
+      "venue": "Proceedings of the forty-first annual ACM symposium on Theory of computing",
+      "source": {
+        "type": "doi",
+        "id": "10.1145/1536414.1536440"
+      },
+      "url": "https://doi.org/10.1145/1536414.1536440",
+      "pdf": "https://www.cs.cmu.edu/~odonnell/hits09/gentry-homomorphic-encryption.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T05:22:53.070Z",
+      "topic": "Lattices & FHE"
+    },
+    {
+      "id": "b757396a-3e74-40e6-91c4-cf2cd1bc14fe",
+      "title": "Separating Succinct Non-Interactive Arguments From All Falsifiable Assumptions",
+      "authors": [
+        "Craig Gentry",
+        "Daniel Wichs"
+      ],
+      "year": 2011,
+      "venue": "STOC 2011 · ePrint 2010/610",
+      "source": {
+        "type": "eprint",
+        "id": "2010/610"
+      },
+      "url": "https://eprint.iacr.org/2010/610",
+      "pdf": "https://eprint.iacr.org/2010/610.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Proofs & SNARGs",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:33:53.056Z"
+    },
+    {
+      "id": "4fb9e868-f6ee-4d8d-8bbe-ed799428a75c",
+      "title": "Homomorphic Encryption from Learning with Errors: Conceptually-Simpler, Asymptotically-Faster, Attribute-Based",
+      "authors": [
+        "Craig Gentry",
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2013,
+      "venue": "ePrint",
+      "source": {
+        "type": "eprint",
+        "id": "2013/340"
+      },
+      "url": "https://eprint.iacr.org/2013/340",
+      "pdf": "https://eprint.iacr.org/2013/340.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Lattices & FHE",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:33:51.437Z"
+    },
+    {
+      "id": "57ac1030-a9f9-480e-a9f4-d8517f04acdb",
+      "title": "Fiat-Shamir: From Practice to Theory",
+      "authors": [
+        "Ran Canetti",
+        "Yilei Chen",
+        "Justin Holmgren",
+        "Alex Lombardi",
+        "Guy N. Rothblum",
+        "Ron D. Rothblum",
+        "Daniel Wichs"
+      ],
+      "year": 2019,
+      "venue": "STOC 2019",
+      "source": {
+        "type": "doi",
+        "id": "10.1145/3313276.3316380"
+      },
+      "url": "https://doi.org/10.1145/3313276.3316380",
+      "pdf": "https://eprint.iacr.org/2018/1004.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Proofs & SNARGs",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:33:56.238Z"
+    },
+    {
+      "id": "d6017b0a-cb96-4004-bdad-0c19d53cad52",
+      "title": "Adaptively-Sound Succinct Arguments for NP from Indistinguishability Obfuscation",
+      "authors": [
+        "Brent Waters",
+        "David J. Wu"
+      ],
+      "year": 2024,
+      "venue": "STOC 2024 · ePrint 2024/165",
+      "source": {
+        "type": "eprint",
+        "id": "2024/165"
+      },
+      "url": "https://eprint.iacr.org/2024/165",
+      "pdf": "https://eprint.iacr.org/2024/165.pdf",
+      "categories": [],
+      "category": "Crypto",
+      "topic": "Proofs & SNARGs",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-09T06:43:43.507Z"
+    }
+  ]
+}

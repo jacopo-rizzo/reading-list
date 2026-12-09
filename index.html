@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>READING</title>
+<!-- On a github.io address the repository is worked out from the URL. Set "owner/name" here to override. -->
+<meta name="reading-list-repo" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a31f34'/%3E%3Cpath d='M12 8H9v16h3M20 8h3v16h-3' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root {
+  /* Layout: one narrow column set like a paper's reference list. Citation keys
+     in the alpha style ([GKVZ22]) hang in the left margin; everything else is quiet. */
+  --paper: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #15181c;
+  --muted: #636a74;
+  --rule: #dde0e4;
+  --accent: #a31f34;
+  --accent-soft: rgba(163, 31, 52, 0.08);
+  --font-display: "STIX Two Text", Cambria, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111315;
+    --surface: #191c1f;
+    --ink: #e8e9eb;
+    --muted: #949aa3;
+    --rule: #2b2f34;
+    --accent: #ef8493;
+    --accent-soft: rgba(239, 132, 147, 0.1);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 0.9375rem/1.5 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+ol { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* Header */
+header { display: flex; flex-direction: column; gap: 0.5rem; }
+h1 {
+  margin: 0;
+  font: 500 2.5rem/1.1 var(--font-display);
+  letter-spacing: 0.06em;
+}
+#summary { margin: 0; color: var(--muted); }
+.meter { display: flex; gap: 2px; height: 3px; margin-top: 0.5rem; }
+.meter span { border-radius: 2px; min-width: 3px; }
+.meter .m-done { background: var(--ink); }
+.meter .m-reading { background: var(--accent); }
+.meter .m-queue { background: var(--rule); }
+
+/* Add */
+.add-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+.add {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+.add:focus-within { border-color: var(--ink); }
+.add input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0.75rem 1rem;
+  outline: none;
+}
+.add input::placeholder, #search::placeholder, .tag-edit input::placeholder { color: var(--muted); opacity: 1; }
+.add button { padding: 0.5rem 1rem; font-weight: 600; color: var(--accent); }
+#add-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.panel-note { margin: 0; padding: 0.5rem; color: var(--muted); }
+.panel-note.error { color: var(--accent); }
+.cand {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+.cand:hover, .cand:focus-visible { background: var(--accent-soft); }
+.cand strong { display: block; font: 500 1.0625rem/1.35 var(--font-display); }
+.cand span { color: var(--muted); font-size: 0.8125rem; }
+.panel-foot {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.link { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--rule); }
+.link:hover { text-decoration-color: currentColor; }
+.manual { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.5rem; }
+.manual label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+.manual .wide { grid-column: 1 / -1; }
+.manual input {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 0.45rem 0.625rem;
+  color: var(--ink);
+}
+.manual .row { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; }
+.btn {
+  padding: 0.4rem 0.875rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+}
+
+/* Views, search, tags */
+.toolbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.5rem; }
+.head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; }
+.views { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; flex: 1 1 100%; border-bottom: 1px solid var(--rule); }
+.views button { margin-bottom: -1px; }
+.views button { padding: 0.25rem 0; color: var(--muted); border-bottom: 2px solid transparent; }
+.views button span { font-size: 0.8125rem; margin-left: 0.25rem; }
+.views button[aria-current="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+#search {
+  margin-left: auto;
+  width: 11rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  padding: 0.25rem 0;
+  outline: none;
+}
+#search:focus { border-bottom-color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.375rem; flex-basis: 100%; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+button.chip:hover { color: var(--ink); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip small { font-size: 0.75rem; opacity: 0.75; }
+
+/* List */
+#list { display: flex; flex-direction: column; gap: 1.75rem; }
+.section {
+  margin: 0 0 0.5rem;
+  font: 600 0.8125rem/1.4 var(--font-body);
+  color: var(--muted);
+}
+.section span { font-weight: 400; margin-left: 0.5rem; }
+.paper {
+  display: grid;
+  grid-template-columns: 1.375rem 6.75rem minmax(0, 1fr) auto;
+  grid-template-areas: "check key body actions";
+  column-gap: 0.75rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.paper.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--accent-soft); } to { background: transparent; } }
+
+.check {
+  grid-area: check;
+  position: relative;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.25rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.check::before { content: ""; position: absolute; inset: -0.5rem; }
+.check:hover { border-color: var(--ink); }
+.paper[data-status="reading"] .check { border-color: var(--accent); }
+.paper[data-status="reading"] .check::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.paper[data-status="done"] .check { background: var(--ink); border-color: var(--ink); }
+.paper[data-status="done"] .check::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--paper);
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
+}
+
+.keycol { grid-area: key; display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; min-width: 0; }
+.key { font: 400 1rem/1.6 var(--font-display); color: var(--muted); white-space: nowrap; }
+.cat { font-size: 0.75rem; line-height: 1.3; color: var(--muted); text-align: left; }
+button.cat:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cat.topic { color: var(--ink); opacity: 0.85; }
+.body { grid-area: body; min-width: 0; }
+.head { display: block; width: 100%; text-align: left; cursor: pointer; border-radius: 2px; }
+.title {
+  font: 500 1.1875rem/1.35 var(--font-display);
+  text-wrap: pretty;
+}
+.head:hover .title { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.paper[data-status="done"] .title { color: var(--muted); }
+.meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+.meta a { text-decoration: none; white-space: nowrap; }
+.meta a.pdf { color: var(--ink); font-weight: 500; }
+.meta a:hover, .meta button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.meta button { color: inherit; }
+
+.row-actions { grid-area: actions; display: flex; align-items: center; gap: 0.625rem; margin-top: 0.125rem; }
+.start { font-size: 0.8125rem; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.start:hover { color: var(--accent); }
+.star { width: 1.25rem; height: 1.25rem; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.star svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.star[aria-pressed="true"] { opacity: 1; color: var(--accent); }
+.star[aria-pressed="true"] svg { fill: currentColor; }
+.fav svg { stroke-linecap: round; }
+.grip { width: 1.25rem; height: 1.25rem; color: var(--muted); opacity: 0; cursor: grab; touch-action: none; transition: opacity 0.15s; }
+.grip svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.grip:hover { color: var(--ink); }
+.paper:hover .start, .paper:hover .star, .paper:hover .grip, .start:focus-visible, .star:focus-visible, .grip:focus-visible { opacity: 1; }
+@media (hover: none) { .start, .star, .grip { opacity: 1; } }
+.is-dragging { cursor: grabbing; user-select: none; }
+.is-dragging .grip { cursor: grabbing; }
+.paper.dragging { opacity: 0.35; }
+.paper.drop-before { box-shadow: 0 -2px 0 var(--accent); }
+.paper.drop-after { box-shadow: 0 2px 0 var(--accent); }
+
+/* Detail */
+.detail { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; max-width: 37rem; }
+.seg { display: inline-flex; align-self: flex-start; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { padding: 0.25rem 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.authors-full { margin: 0; color: var(--muted); font-size: 0.8125rem; }
+.field { display: flex; flex-direction: column; gap: 0.375rem; }
+.label { display: flex; gap: 0.75rem; align-items: baseline; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.label button { font-weight: 400; }
+.notes-view {
+  font: 400 1rem/1.6 var(--font-display);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.125rem 0 0.125rem 0.875rem;
+  border-left: 2px solid var(--accent);
+  cursor: text;
+}
+.notes-empty { align-self: flex-start; color: var(--muted); font-size: 0.875rem; }
+textarea.notes {
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0.5rem 0.75rem;
+  font: 400 1rem/1.6 var(--font-display);
+  outline: none;
+}
+textarea.notes:focus { border-color: var(--ink); }
+.tag-edit { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; }
+.tag-edit input {
+  width: 8rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  padding: 0.125rem 0;
+  font-size: 0.8125rem;
+  outline: none;
+}
+.tag-edit input:focus { border-bottom-color: var(--ink); }
+.tag-edit button.chip[aria-pressed="true"]:hover { color: var(--paper); }
+.chip .x { color: inherit; opacity: 0.7; line-height: 1; }
+.chip .x:hover { opacity: 1; color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; align-items: baseline; font-size: 0.8125rem; }
+.links .danger { color: var(--muted); }
+.links .danger:hover { color: var(--accent); }
+.links .dates { margin-left: auto; color: var(--muted); }
+
+.empty { margin: 0; padding: 2rem 0; border-top: 1px solid var(--rule); color: var(--muted); }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+#save-status.error { color: var(--accent); }
+.foot-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.details-form { margin-top: 1rem; padding: 0; max-width: 37rem; }
+
+dialog {
+  width: calc(100% - 2rem);
+  max-width: 31rem;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog h2 { margin: 0 0 0.75rem; font: 500 1.375rem/1.25 var(--font-display); }
+dialog p, dialog ol { margin: 0 0 0.75rem; }
+dialog ol { padding-left: 1.25rem; list-style: decimal; }
+dialog label { display: block; margin-bottom: 0.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+dialog input {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 0.5rem 0.625rem;
+}
+dialog .panel-note { padding: 0; margin-bottom: 1rem; }
+dialog .row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.625rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+#toast button { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 600px) {
+  main { padding-top: 2.5rem; }
+  h1 { font-size: 2rem; }
+  .paper {
+    grid-template-columns: 1.375rem minmax(0, 1fr) auto;
+    grid-template-areas: "check key actions" "check body body";
+  }
+  .keycol { flex-direction: row; align-items: baseline; gap: 0.625rem; }
+  .key { font-size: 0.875rem; }
+  #search { margin-left: 0; flex: 1; }
+  .manual { grid-template-columns: 1fr; }
+  .links .dates { margin-left: 0; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="head-row">
+      <h1>READING</h1>
+      <input id="search" type="search" placeholder="Search" aria-label="Search your list">
+    </div>
+    <p id="summary">Loading…</p>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+  </header>
+
+  <div class="add-wrap">
+    <form class="add" id="add-form">
+      <input id="add-input" type="text" autocomplete="off" spellcheck="false"
+             aria-label="Add a paper" placeholder="Add a paper: arXiv or ePrint link, DOI, or title">
+      <button type="submit" id="add-button">Add</button>
+    </form>
+    <div id="add-panel" hidden></div>
+  </div>
+
+  <div class="toolbar">
+    <nav class="views" id="views" aria-label="Sections of the list"></nav>
+    <div class="tags" id="filters" hidden></div>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    <span id="save-status" role="status"></span>
+    <span class="foot-actions">
+      <button class="link" id="connect-button" hidden></button>
+    </span>
+  </footer>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<datalist id="tag-list"></datalist>
+
+<dialog id="connect">
+  <form id="connect-form">
+    <h2>Edit this list from your browser</h2>
+    <p>The list is stored in <strong id="connect-repo"></strong> on GitHub. To save changes from this browser, give it an access token that can write to that one repository.</p>
+    <ol>
+      <li>Open <a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new token page</a>.</li>
+      <li>Under Repository access, choose “Only select repositories” and pick this one.</li>
+      <li>Under Permissions, set Contents to “Read and write”.</li>
+      <li>Generate the token and paste it below.</li>
+    </ol>
+    <label for="token-input">Access token</label>
+    <input id="token-input" type="password" autocomplete="off" spellcheck="false">
+    <p class="panel-note" id="connect-note"></p>
+    <div class="row">
+      <button class="btn" type="submit">Connect</button>
+      <button class="link" type="button" id="disconnect" hidden>Disconnect this browser</button>
+      <button class="link" type="button" id="connect-close">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="lookup.js"></script>
+
+<script>
+'use strict';
+
+const state = {
+  papers: [],
+  rev: '0',
+  tab: 'top', // 'top', 'cat:<category>', 'none' (uncategorized) or 'read'
+  tag: null,
+  categories: [],
+  topics: {}, // category name -> its topics
+  query: '',
+  open: new Set(),
+  editing: null, // id of the paper whose details form is open
+  base: null, // the list as last loaded or saved, to tell our edits from someone else's
+  loaded: false,
+};
+const DEFAULT_CATEGORIES = ['Crypto', 'Safety', 'Crypto × AI safety'];
+let keys = new Map();
+let candidates = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+const norm = (s) => (String(s || '').toLowerCase().match(/[a-z0-9]+/g) || []).join(' ');
+const byId = (id) => state.papers.find((p) => p.id === id);
+const fmtDate = (iso) =>
+  iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+const GRIP = '<button class="grip" title="Drag to reorder" aria-label="Reorder: drag, or press the up and down arrow keys"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="5" r="1.4"/><circle cx="13" cy="5" r="1.4"/><circle cx="7" cy="10" r="1.4"/><circle cx="13" cy="10" r="1.4"/><circle cx="7" cy="15" r="1.4"/><circle cx="13" cy="15" r="1.4"/></svg></button>';
+const HEART = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.6S3 12.5 3 7.7A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 7 1.5c0 4.8-7 8.9-7 8.9z"/></svg>';
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6l2.3 4.7 5.2.7-3.8 3.6.9 5.1L10 14.3l-4.6 2.4.9-5.1L2.5 8l5.2-.7z"/></svg>';
+
+/* ---------- citation keys, alpha style: [Sha79], [GKVZ22], [BGI+01] ---------- */
+
+function lastName(name) {
+  const parts = String(name).trim().split(/\s+/);
+  return parts[parts.length - 1].replace(/[^\p{L}]/gu, '');
+}
+function baseKey(p) {
+  const yy = p.year ? String(p.year).slice(-2) : '';
+  const names = (p.authors || []).map(lastName).filter(Boolean);
+  const initial = (n) => n[0].toUpperCase();
+  if (!names.length) {
+    const t = String(p.title || '').replace(/[^\p{L}]/gu, '');
+    return (t.slice(0, 1).toUpperCase() + t.slice(1, 3).toLowerCase() || '?') + yy;
+  }
+  if (names.length === 1) return initial(names[0]) + names[0].slice(1, 3).toLowerCase() + yy;
+  if (names.length <= 4) return names.map(initial).join('') + yy;
+  return names.slice(0, 3).map(initial).join('') + '+' + yy;
+}
+function computeKeys() {
+  const groups = new Map();
+  const sorted = [...state.papers].sort((a, b) => String(a.added || '').localeCompare(String(b.added || '')));
+  for (const p of sorted) {
+    const b = baseKey(p);
+    if (!groups.has(b)) groups.set(b, []);
+    groups.get(b).push(p);
+  }
+  keys = new Map();
+  for (const [b, group] of groups) {
+    group.forEach((p, i) => keys.set(p.id, group.length > 1 ? b + String.fromCharCode(97 + i) : b));
+  }
+}
+
+/* ---------- where the list lives ----------
+   Local app: the server in server.js reads and writes papers.json.
+   GitHub site: papers.json lives in the repository. Anyone can read the
+   published copy. With an access token saved in this browser, the page reads
+   and writes the file through GitHub's API instead. */
+
+// Adding ?site to the local address previews the page as the GitHub site would show it.
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname) && !new URLSearchParams(location.search).has('site');
+const TOKEN_KEY = 'reading-list-github-token';
+const REPO = (() => {
+  const named = /^([^/\s]+)\/([^/\s]+)$/.exec(document.querySelector('meta[name="reading-list-repo"]')?.content.trim() || '');
+  if (named) return { owner: named[1], name: named[2] };
+  const host = /^([^.]+)\.github\.io$/i.exec(location.hostname);
+  if (!host) return null;
+  const first = location.pathname.split('/').filter(Boolean)[0];
+  return { owner: host[1], name: first && !/\.html?$/i.test(first) ? first : location.hostname };
+})();
+const DETAIL_KEYS = ['title', 'authors', 'year', 'venue', 'source', 'url', 'pdf', 'categories'];
+let tokenRejected = false;
+
+function token() {
+  try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+}
+const canSave = () => LOCAL || !!(REPO && token() && !tokenRejected);
+const fail = (kind) => Object.assign(new Error(kind), { [kind]: true });
+const snapshot = (papers) => new Map(papers.map((p) => [p.id, JSON.stringify(p)]));
+const sameSnapshot = (a, b) => a.size === b.size && [...a].every(([id, json]) => b.get(id) === json);
+const typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '');
+
+function parseList(text) {
+  const data = JSON.parse(text);
+  return {
+    papers: Array.isArray(data) ? data : Array.isArray(data.papers) ? data.papers : [],
+    categories: Array.isArray(data.categories) ? data.categories : null,
+    topics: data.topics && typeof data.topics === 'object' ? data.topics : {},
+  };
+}
+function toBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+function fromBase64(b64) {
+  return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+}
+async function github(path, options) {
+  const res = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.name}${path ? '/' + path : ''}`, {
+    ...options,
+    cache: 'no-store',
+    headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token()}` },
+  });
+  if (res.status === 401 || res.status === 403) throw fail('auth');
+  return res;
+}
+
+const store = {
+  async load() {
+    if (LOCAL) {
+      const res = await fetch('/api/state');
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    }
+    if (canSave()) {
+      const res = await github('contents/papers.json');
+      if (res.status === 404) {
+        // Either there is no list yet, or the token cannot see this repository.
+        if ((await github('')).status === 404) throw fail('auth');
+        return { papers: [], categories: null, topics: {}, rev: null };
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      const file = await res.json();
+      const content = file.content || (await (await github('git/blobs/' + file.sha)).json()).content;
+      return { ...parseList(fromBase64(content)), rev: file.sha };
+    }
+    const res = await fetch('papers.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.status === 404) return { papers: [], categories: null, topics: {}, rev: null };
+    if (!res.ok) throw new Error(String(res.status));
+    return { ...parseList(await res.text()), rev: null };
+  },
+
+  // Returns the new revision. Throws an error marked `conflict` if the list changed underneath.
+  async save(payload, rev) {
+    if (LOCAL) {
+      const res = await fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rev, ...payload }),
+      });
+      if (res.status === 409) throw fail('conflict');
+      if (!res.ok) throw new Error(String(res.status));
+      return (await res.json()).rev;
+    }
+    const res = await github('contents/papers.json', {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'Update reading list',
+        content: toBase64(JSON.stringify(payload, null, 2) + '\n'),
+        ...(rev ? { sha: rev } : {}),
+      }),
+    });
+    if (res.status === 409 || res.status === 422) throw fail('conflict');
+    if (res.status === 404) throw fail('auth');
+    if (!res.ok) throw new Error(String(res.status));
+    return (await res.json()).content.sha;
+  },
+};
+
+/* ---------- loading and saving ---------- */
+
+function adopt(fresh) {
+  state.papers = fresh.papers;
+  state.rev = fresh.rev;
+  state.base = snapshot(fresh.papers);
+  state.categories = Array.isArray(fresh.categories) ? [...fresh.categories] : [...DEFAULT_CATEGORIES];
+  state.topics = {};
+  for (const [c, list] of Object.entries(fresh.topics || {})) if (Array.isArray(list)) state.topics[c] = [...list];
+  for (const p of state.papers) {
+    if (p.category && !state.categories.includes(p.category)) state.categories.push(p.category);
+    if (p.category && p.topic) {
+      const list = (state.topics[p.category] ||= []);
+      if (!list.includes(p.topic)) list.push(p.topic);
+    }
+  }
+}
+
+let saveTimer = null;
+let saving = false;
+let dirty = false;
+let connectOffered = false;
+const SAVE_DELAY = LOCAL ? 400 : 2000; // on GitHub every save is a commit, so batch quick edits
+
+function setSaveStatus(text, isError) {
+  const el = $('save-status');
+  el.textContent = text;
+  el.classList.toggle('error', !!isError);
+  // The footer only appears when it has something to say.
+  el.closest('footer').hidden = !text && $('connect-button').hidden;
+}
+function setIdleStatus() {
+  const button = $('connect-button');
+  button.hidden = LOCAL || !REPO;
+  button.textContent = canSave() ? 'GitHub connection' : 'Connect GitHub to edit';
+  if (LOCAL || canSave()) setSaveStatus(''); // saved: nothing to report
+  else if (tokenRejected) setSaveStatus('GitHub did not accept the saved access token, so this is the published copy. Reconnect to edit.', true);
+  else setSaveStatus(REPO ? 'Read-only view.' : 'Read-only copy.');
+}
+function changed() {
+  dirty = true;
+  clearTimeout(saveTimer);
+  if (!canSave()) {
+    setSaveStatus(REPO ? 'This change is not saved. Connect GitHub to save your edits.' : 'This is a read-only copy, so changes are not saved.', true);
+    if (REPO && !connectOffered) {
+      connectOffered = true;
+      openConnect();
+    }
+    return;
+  }
+  if (!LOCAL) setSaveStatus('Saving…');
+  saveTimer = setTimeout(save, SAVE_DELAY);
+}
+
+// The GitHub job fills in details for papers saved as pending. Take its
+// details for any paper this page still shows as pending.
+function takeDetails(p, remote) {
+  if (!p.pending || !remote || remote.pending) return;
+  for (const key of DETAIL_KEYS) p[key] = remote[key];
+  delete p.pending;
+  if (remote.unresolved) p.unresolved = true;
+}
+// Called when a save finds the list changed underneath. Returns true if the
+// change was only the job's, in which case our edits are kept and saved again.
+async function mergeRemote() {
+  const fresh = await store.load();
+  const remote = new Map(fresh.papers.map((p) => [p.id, p]));
+  const jobOnly = !LOCAL && state.base && remote.size === state.base.size &&
+    fresh.papers.every((p) => {
+      const was = state.base.get(p.id);
+      return was && (was === JSON.stringify(p) || JSON.parse(was).pending);
+    });
+  if (jobOnly) {
+    for (const p of state.papers) takeDetails(p, remote.get(p.id));
+    state.rev = fresh.rev;
+    state.base = snapshot(fresh.papers);
+    render();
+    return true;
+  }
+  adopt(fresh);
+  render();
+  toast('The list changed somewhere else, so it was reloaded. Redo your last change.');
+  return false;
+}
+
+async function save() {
+  clearTimeout(saveTimer);
+  if (saving || !state.loaded || !canSave()) return;
+  saving = true;
+  dirty = false;
+  let retryIn = SAVE_DELAY;
+  const sent = snapshot(state.papers);
+  try {
+    state.rev = await store.save({ categories: state.categories, topics: state.topics, papers: state.papers }, state.rev);
+    state.base = sent;
+    setIdleStatus();
+  } catch (err) {
+    if (err.conflict) {
+      try {
+        if (await mergeRemote()) {
+          dirty = true;
+          retryIn = 0; // save our edits again straight away, on top of the job's
+        } else {
+          setIdleStatus();
+        }
+      } catch {
+        dirty = true;
+        retryIn = 5000;
+      }
+    } else if (err.auth) {
+      dirty = true;
+      retryIn = null; // retrying cannot help until the token changes
+      setSaveStatus('Not saved. GitHub did not accept the access token for this repository. Open “GitHub connection” to replace it.', true);
+    } else {
+      dirty = true;
+      retryIn = 5000;
+      setSaveStatus(
+        LOCAL
+          ? 'Not saved. Start the reading list again (Reading List.cmd); your changes will save once it is running.'
+          : 'Not saved yet. Check your connection; it will keep trying.',
+        true
+      );
+    }
+  } finally {
+    saving = false;
+    if (dirty && retryIn !== null) saveTimer = setTimeout(save, retryIn);
+    watchPending();
+  }
+}
+
+async function load(quiet) {
+  let fresh;
+  try {
+    fresh = await store.load();
+  } catch (err) {
+    if (err.auth && !tokenRejected) {
+      tokenRejected = true; // fall back to the published copy, read-only
+      return load(quiet);
+    }
+    if (quiet) return watchPending();
+    $('summary').textContent = '';
+    $('list').innerHTML = `<p class="empty">${
+      LOCAL
+        ? 'Your list could not load. Start the app with “Reading List.cmd” in its folder, then reload this page.'
+        : 'Your list could not load. Check your connection, then reload this page.'
+    }</p>`;
+    return;
+  }
+  if (quiet && drag) return watchPending(); // never redraw under a drag
+  if (!(quiet && fresh.rev === state.rev)) {
+    adopt(fresh);
+    state.loaded = true;
+    setIdleStatus();
+    render();
+  }
+  watchPending();
+}
+
+// While a paper is waiting for the GitHub job, check back until its details arrive.
+let pendingTimer = null;
+function watchPending() {
+  clearTimeout(pendingTimer);
+  if (LOCAL || !canSave() || !state.papers.some((p) => p.pending)) return;
+  pendingTimer = setTimeout(() => {
+    if (!dirty && !saving && !typing()) load(true);
+    else watchPending();
+  }, 20000);
+}
+
+window.addEventListener('focus', () => {
+  if (state.loaded && !dirty && !saving && !typing()) load(true);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && dirty) save();
+});
+window.addEventListener('beforeunload', (e) => {
+  if (dirty && canSave()) {
+    save();
+    e.preventDefault();
+  }
+});
+
+/* ---------- GitHub connection ---------- */
+
+function openConnect() {
+  if (!REPO) return;
+  $('connect-repo').textContent = `${REPO.owner}/${REPO.name}`;
+  $('token-input').value = '';
+  $('disconnect').hidden = !token();
+  connectNote(
+    token() && !tokenRejected
+      ? 'This browser is connected. Paste a new token to replace the saved one.'
+      : 'The token stays in this browser and is sent only to api.github.com.'
+  );
+  $('connect').showModal();
+}
+function connectNote(text, isError) {
+  const el = $('connect-note');
+  el.textContent = text;
+  el.classList.toggle('error', !!isError);
+}
+$('connect-button').addEventListener('click', openConnect);
+$('connect-close').addEventListener('click', () => $('connect').close());
+$('disconnect').addEventListener('click', () => {
+  try { localStorage.removeItem(TOKEN_KEY); } catch { /* nothing saved */ }
+  tokenRejected = false;
+  setIdleStatus();
+  $('connect').close();
+  toast('Disconnected. This browser can no longer save changes.');
+});
+$('connect-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const value = $('token-input').value.trim();
+  if (!value) return;
+  const previous = token();
+  try {
+    localStorage.setItem(TOKEN_KEY, value);
+  } catch {
+    return connectNote('This browser blocks saved data for this site, so the token cannot be kept.', true);
+  }
+  const wasRejected = tokenRejected;
+  tokenRejected = false;
+  connectNote('Checking with GitHub…');
+  try {
+    const fresh = await store.load();
+    if (dirty && state.base && sameSnapshot(state.base, snapshot(fresh.papers))) {
+      state.rev = fresh.rev; // unsaved edits were made on an up-to-date copy: keep them and save
+      save();
+    } else {
+      const dropped = dirty;
+      dirty = false;
+      adopt(fresh);
+      state.loaded = true;
+      render();
+      if (dropped) toast('GitHub had a newer list, so your unsaved change was dropped. Redo it.');
+    }
+    setIdleStatus();
+    watchPending();
+    $('connect').close();
+    if (!dirty) toast('Connected. Changes now save to GitHub.');
+  } catch (err) {
+    try {
+      if (previous) localStorage.setItem(TOKEN_KEY, previous);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch { /* ignore */ }
+    tokenRejected = wasRejected;
+    connectNote(
+      err.auth
+        ? `GitHub did not accept that token for ${REPO.owner}/${REPO.name}. Check that the token covers this repository and that Contents is set to “Read and write”.`
+        : 'Could not reach GitHub. Check your connection and try again.',
+      true
+    );
+  }
+});
+
+/* ---------- rendering ---------- */
+
+function sourceLabel(p) {
+  const s = p.source || {};
+  if (s.type === 'arxiv') return `arXiv:${s.id}` + (p.categories?.[0] ? ` [${p.categories[0]}]` : '');
+  if (s.type === 'eprint') return `ePrint ${s.id}`;
+  if (p.venue) return p.venue;
+  try { return new URL(p.url).hostname.replace(/^www\./, ''); } catch { return ''; }
+}
+function authorsShort(p) {
+  const a = p.authors || [];
+  if (a.length <= 4) return a.join(', ');
+  return `${a.slice(0, 3).join(', ')} and ${a.length - 3} others`;
+}
+function metaHTML(p) {
+  const bits = [];
+  if (p.pending) bits.push('Fetching details from the link. This takes about a minute.');
+  if (p.unresolved) bits.push('<button class="link" data-action="edit-details">Details are missing: add them</button>');
+  if (p.authors?.length) bits.push(esc(authorsShort(p)));
+  if (p.year) bits.push(esc(p.year));
+  const label = sourceLabel(p);
+  const url = safeUrl(p.url);
+  if (label) bits.push(url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
+  const pdf = safeUrl(p.pdf);
+  if (pdf) bits.push(`<a class="pdf" href="${esc(pdf)}" target="_blank" rel="noopener">PDF</a>`);
+  if (['arxiv', 'eprint'].includes(p.source?.type) && p.venue && !['arXiv', 'ePrint'].includes(p.venue)) bits.push(esc(p.venue));
+  for (const t of p.tags || []) bits.push(`<button data-action="filter-tag" data-tag="${esc(t)}">#${esc(t)}</button>`);
+  return bits.join(' · ');
+}
+function notesHTML(p, editing) {
+  if (editing) return `<textarea class="notes" id="notes-${esc(p.id)}" placeholder="What is the main idea? What should you follow up on? Use $…$ for math.">${esc(p.notes)}</textarea>`;
+  if (p.notes) return `<div class="notes-view math" data-action="edit-notes">${esc(p.notes)}</div>`;
+  return '<button class="notes-empty link" data-action="edit-notes">Add notes</button>';
+}
+// One-of-many picker used for a paper's category and topic. Options nothing uses get a delete button.
+function choiceChips(options, current, isUsed, kind) {
+  return options.map((c) => {
+    const pick = `<button data-action="set-${kind}" data-value="${esc(c)}" aria-pressed="${current === c}"`;
+    return isUsed(c)
+      ? `${pick} class="chip">${esc(c)}</button>`
+      : `<span class="chip">${pick}>${esc(c)}</button><button class="x" data-action="delete-${kind}" data-value="${esc(c)}" aria-label="Delete the unused ${kind} ${esc(c)}" title="Delete (nothing uses it)">×</button></span>`;
+  }).join('');
+}
+function editFormHTML(p) {
+  return `<form class="manual details-form">
+    <label class="wide">Title<input name="title" required value="${esc(p.title)}"></label>
+    <label class="wide">Authors, separated by commas<input name="authors" value="${esc((p.authors || []).join(', '))}"></label>
+    <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" value="${esc(p.year || '')}"></label>
+    <label>Venue<input name="venue" value="${esc(p.venue || '')}"></label>
+    <label class="wide">Abstract page link<input name="url" type="url" value="${esc(p.url || '')}"></label>
+    <label class="wide">PDF link<input name="pdf" type="url" value="${esc(p.pdf || '')}"></label>
+    <div class="row"><button class="btn" type="submit">Save details</button><button class="link" type="button" data-action="cancel-edit">Cancel</button></div>
+  </form>`;
+}
+function detailHTML(p) {
+  if (state.editing === p.id) return editFormHTML(p);
+  const seg = [['queue', 'To read'], ['reading', 'Reading'], ['done', 'Read']]
+    .map(([s, label]) => `<button data-action="status" data-status="${s}" aria-pressed="${p.status === s}">${label}</button>`)
+    .join('');
+  const tags = (p.tags || [])
+    .map((t) => `<span class="chip">#${esc(t)}<button class="x" data-action="remove-tag" data-tag="${esc(t)}" aria-label="Remove tag ${esc(t)}">×</button></span>`)
+    .join('');
+  const cats = choiceChips(state.categories, p.category, (c) => state.papers.some((x) => x.category === c), 'category');
+  const topics = choiceChips((p.category && state.topics[p.category]) || [], p.topic,
+    (t) => state.papers.some((x) => x.category === p.category && x.topic === t), 'topic');
+  const url = safeUrl(p.url);
+  const pdf = safeUrl(p.pdf);
+  const dates = [p.added && `Added ${fmtDate(p.added)}`, p.status === 'done' && p.finished && `Read ${fmtDate(p.finished)}`]
+    .filter(Boolean).join(' · ');
+  return `<div class="detail">
+    <div class="seg" role="group" aria-label="Status">${seg}</div>
+    ${(p.authors || []).length > 4 ? `<p class="authors-full">${esc(p.authors.join(', '))}</p>` : ''}
+    <div class="field">
+      <div class="label"><label for="cat-${esc(p.id)}">Category</label></div>
+      <div class="tag-edit">${cats}<input id="cat-${esc(p.id)}" class="cat-input" placeholder="New category" autocomplete="off"></div>
+    </div>
+    ${p.category ? `<div class="field">
+      <div class="label"><label for="topic-${esc(p.id)}">Topic in ${esc(p.category)}</label></div>
+      <div class="tag-edit">${topics}<input id="topic-${esc(p.id)}" class="topic-input" placeholder="New topic" autocomplete="off"></div>
+    </div>` : ''}
+    <div class="field">
+      <div class="label"><label for="tag-${esc(p.id)}">Tags</label></div>
+      <div class="tag-edit">${tags}<input id="tag-${esc(p.id)}" class="tag-input" list="tag-list" placeholder="Add a tag" autocomplete="off"></div>
+    </div>
+    <div class="field">
+      <div class="label"><label for="notes-${esc(p.id)}">Notes</label>${p.notes ? '<button class="link" data-action="edit-notes">Edit</button>' : ''}</div>
+      <div class="notes-slot">${notesHTML(p, false)}</div>
+    </div>
+    <div class="links">
+      ${url ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">Abstract page ↗</a>` : ''}
+      ${pdf ? `<a class="link" href="${esc(pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}
+      <button class="link" data-action="edit-details">Edit details</button>
+      <button class="link" data-action="copy-bib">Copy BibTeX</button>
+      <button class="link danger" data-action="remove">Remove</button>
+      <span class="dates">${esc(dates)}</span>
+    </div>
+  </div>`;
+}
+function rowHTML(p) {
+  const open = state.open.has(p.id);
+  const checkLabel = p.status === 'done' ? 'Mark as not read' : 'Mark as read';
+  const starLabel = p.starred ? 'Remove from Queue' : 'Add to Queue';
+  const favLabel = p.favorite ? 'Remove from favorites' : 'Mark as a favorite';
+  const reorderable = !state.query.trim() && !state.tag && state.tab !== 'read' && state.tab !== 'fav';
+  // Inside a category tab the tab and the topic heading already say where a paper belongs.
+  const labels = (state.query.trim() || ['top', 'read', 'fav'].includes(state.tab)) && p.category
+    ? `<button class="cat" data-action="go-tab" data-cat="${esc(p.category)}" title="Open this category">${esc(p.category)}</button>` +
+      (p.topic ? `<span class="cat topic">${esc(p.topic)}</span>` : '')
+    : '';
+  return `<li class="paper" data-id="${esc(p.id)}" data-status="${esc(p.status)}">
+    <button class="check" data-action="toggle-done" aria-label="${checkLabel}" title="${checkLabel}"></button>
+    <div class="keycol">
+      <span class="key">[${esc(keys.get(p.id))}]</span>
+      ${labels}
+    </div>
+    <div class="body">
+      <div class="head" role="button" tabindex="0" data-action="toggle-open" aria-expanded="${open}"><span class="title math">${esc(p.title)}</span></div>
+      <p class="meta">${metaHTML(p)}</p>
+      ${open ? detailHTML(p) : ''}
+    </div>
+    <div class="row-actions">
+      ${p.status === 'queue' ? '<button class="start" data-action="start" title="Mark as reading">Start</button>' : ''}
+      <button class="star" data-action="star" aria-pressed="${!!p.starred}" aria-label="${starLabel}" title="${starLabel}">${STAR}</button>
+      <button class="star fav" data-action="favorite" aria-pressed="${!!p.favorite}" aria-label="${favLabel}" title="${favLabel}">${HEART}</button>
+      ${reorderable ? GRIP : ''}
+    </div>
+  </li>`;
+}
+function sectionHTML(title, papers, note, topic) {
+  const heading = title ? `<h2 class="section">${esc(title)}<span>${esc(note ?? papers.length)}</span></h2>` : '';
+  return `<section${topic === undefined ? '' : ` data-topic="${esc(topic)}"`}>${heading}<ol>${papers.map(rowHTML).join('')}</ol></section>`;
+}
+
+/* ---------- tabs ----------
+   "top" is the main tab, Queue: what you are reading and the papers you
+   starred to read. Then one tab per category in use ("cat:<name>"), "none" for
+   papers without a category, "read" as a log of what you have finished, and
+   "fav" for the papers you marked as favorites with the heart. */
+
+const TAB_KEY = 'reading-list-tab';
+const catTab = (category) => 'cat:' + category;
+const tabOf = (p) => (p.category ? catTab(p.category) : 'none');
+const tabCategory = () => (state.tab.startsWith('cat:') ? state.tab.slice(4) : '');
+const isTop = (p) => p.status === 'reading' || (p.starred && p.status === 'queue');
+
+function setTab(tab) {
+  state.tab = tab;
+  // Kept for this browser session only: a reload stays on your tab, and a
+  // fresh start of the browser opens on Queue.
+  try { sessionStorage.setItem(TAB_KEY, tab); } catch { /* not remembered, that is all */ }
+}
+function tabList() {
+  const unread = (list) => list.filter((p) => p.status !== 'done').length;
+  const list = [['top', 'Queue', state.papers.filter(isTop).length]];
+  for (const c of state.categories) {
+    const left = unread(state.papers.filter((p) => p.category === c));
+    if (left || state.tab === catTab(c)) list.push([catTab(c), c, left]);
+  }
+  const loose = unread(state.papers.filter((p) => !p.category));
+  if (loose || state.tab === 'none') list.push(['none', 'Uncategorized', loose]);
+  list.push(['read', 'Read', state.papers.filter((p) => p.status === 'done').length]);
+  const favorites = state.papers.filter((p) => p.favorite).length;
+  if (favorites || state.tab === 'fav') list.push(['fav', 'Favorites', favorites]);
+  return list;
+}
+
+const newest = (field) => (a, b) => String(b[field] || '').localeCompare(String(a[field] || ''));
+
+// The sections to show, each as [heading, papers, note beside the heading, topic].
+// The topic is set only in a category tab, where dropping a paper into a section files it there.
+function sections() {
+  const q = state.query.trim().toLowerCase();
+  let list = state.papers;
+  if (state.tag) list = list.filter((p) => (p.tags || []).includes(state.tag));
+  if (q) {
+    const hits = list.filter((p) =>
+      [p.title, (p.authors || []).join(' '), (p.tags || []).join(' '), p.notes, keys.get(p.id), p.source?.id, p.category, p.topic]
+        .join(' ').toLowerCase().includes(q));
+    return hits.length ? [[hits.length === 1 ? 'Match' : 'Matches', hits.sort(newest('added'))]] : [];
+  }
+  if (state.tab === 'top') {
+    const reading = list.filter((p) => p.status === 'reading');
+    const picks = list.filter((p) => p.starred && p.status === 'queue');
+    return [['In progress', reading], ['Starred', picks]].filter((s) => s[1].length);
+  }
+  if (state.tab === 'fav') {
+    const favorites = list.filter((p) => p.favorite);
+    return favorites.length ? [['', favorites]] : [];
+  }
+  if (state.tab === 'read') {
+    const months = new Map();
+    for (const p of list.filter((x) => x.status === 'done').sort(newest('finished'))) {
+      const m = p.finished
+        ? new Date(p.finished).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+        : 'Earlier';
+      if (!months.has(m)) months.set(m, []);
+      months.get(m).push(p);
+    }
+    return [...months];
+  }
+  // A category: what is still to read in it, grouped by topic, in your own
+  // order. Finished papers live in the Read tab only.
+  const category = tabCategory();
+  const mine = list.filter((p) => (p.category || '') === category && p.status !== 'done');
+  const topics = state.topics[category] || [];
+  const groups = topics.map((t) => [t, mine.filter((p) => p.topic === t)]);
+  groups.push([groups.some((g) => g[1].length) ? 'No topic yet' : '', mine.filter((p) => !topics.includes(p.topic))]);
+  return groups
+    .filter((g) => g[1].length)
+    .map(([title, papers]) => [title, papers, papers.length, category ? (topics.includes(title) ? title : '') : undefined]);
+}
+
+function render() {
+  computeKeys();
+  const count = (s) => state.papers.filter((p) => p.status === s).length;
+  const n = { queue: count('queue'), reading: count('reading'), done: count('done') };
+  const searching = !!state.query.trim();
+
+  $('summary').textContent = state.papers.length
+    ? `${n.queue} to read · ${n.reading} in progress · ${n.done} read`
+    : 'No papers yet';
+  $('meter').innerHTML = ['done', 'reading', 'queue']
+    .filter((s) => n[s]).map((s) => `<span class="m-${s}" style="flex:${n[s]}"></span>`).join('');
+
+  const allTabs = tabList();
+  if (!allTabs.some((t) => t[0] === state.tab)) state.tab = 'top';
+  $('views').innerHTML = allTabs
+    .map(([id, label, k]) => `<button data-tab="${esc(id)}" aria-current="${id === state.tab && !searching}">${esc(label)}<span>${k}</span></button>`)
+    .join('');
+
+  const tags = new Set(state.papers.flatMap((p) => p.tags || []));
+  if (state.tag && !tags.has(state.tag)) state.tag = null;
+  $('filters').hidden = !state.tag;
+  $('filters').innerHTML = state.tag
+    ? `<button class="chip" aria-pressed="true" title="Stop filtering by this tag">#${esc(state.tag)} ×</button>`
+    : '';
+  $('tag-list').innerHTML = [...tags].sort().map((t) => `<option value="${esc(t)}">`).join('');
+
+  const secs = sections();
+  if (secs.length) {
+    $('list').innerHTML = secs.map((sec) => sectionHTML(...sec)).join('');
+  } else {
+    const msg = !state.papers.length
+      ? 'Nothing here yet. Paste an arXiv or ePrint link above to add your first paper.'
+      : searching || state.tag
+        ? 'No papers match.'
+        : state.tab === 'top'
+          ? 'Nothing in the queue yet. Star a paper in any tab to list it here.'
+          : state.tab === 'read'
+            ? 'Nothing marked as read yet.'
+            : state.tab === 'fav'
+            ? 'No favorites yet. Use the heart on any paper.'
+            : 'Nothing left to read here. Finished papers are in the Read tab.';
+    $('list').innerHTML = `<p class="empty">${msg}</p>`;
+  }
+  typeset($('list'));
+}
+
+function typeset(root) {
+  if (!window.renderMathInElement) return;
+  const scope = root || document;
+  const nodes = scope.matches?.('.math') ? [scope] : scope.querySelectorAll('.math');
+  for (const el of nodes) {
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch { /* leave the raw text */ }
+  }
+}
+
+/* ---------- toast ---------- */
+
+let toastTimer = null;
+function toast(message, action, fn) {
+  const el = $('toast');
+  el.textContent = message;
+  if (action) {
+    const b = document.createElement('button');
+    b.textContent = action;
+    b.addEventListener('click', () => { el.hidden = true; fn(); });
+    el.append(b);
+  }
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, action ? 7000 : 3500);
+}
+
+/* ---------- changing papers ---------- */
+
+let openTimer = 0;
+function toggleOpen(p, refocus) {
+  if (!state.open.delete(p.id)) state.open.add(p.id);
+  render();
+  if (refocus) document.querySelector(`.paper[data-id="${CSS.escape(p.id)}"] .head`)?.focus();
+}
+function setStatus(p, status) {
+  if (p.status === status) return;
+  const before = { status: p.status, started: p.started, finished: p.finished };
+  const now = new Date().toISOString();
+  p.status = status;
+  if (status === 'reading' && !p.started) p.started = now;
+  if (status === 'done') p.finished = now;
+  else delete p.finished;
+  changed();
+  render();
+  // The paper has just left the tab you are looking at: say where it went.
+  if (state.query.trim()) return;
+  if (state.tab === 'fav') return; // favorites stay put whatever their status
+  if (status === 'done' && state.tab !== 'read') {
+    toast(`Moved [${keys.get(p.id)}] to Read.`, 'Undo', () => {
+      for (const k of Object.keys(before)) before[k] === undefined ? delete p[k] : (p[k] = before[k]);
+      changed();
+      render();
+    });
+  } else if (before.status === 'done' && state.tab === 'read') {
+    toast(`Moved [${keys.get(p.id)}] back to ${p.category || 'Uncategorized'}.`);
+  }
+}
+// After a paper's category changes, move to its new tab so it stays in view.
+function followPaper(p) {
+  if (!['top', 'read', 'fav'].includes(state.tab) && !state.query.trim()) setTab(tabOf(p));
+}
+function reveal(p) {
+  state.query = '';
+  $('search').value = '';
+  state.tag = null;
+  // Stay put if the paper is already on screen; otherwise go to its category.
+  const done = p.status === 'done';
+  const here = state.tab === 'top' ? isTop(p) : state.tab === 'read' ? done : state.tab === 'fav' ? !!p.favorite : state.tab === tabOf(p) && !done;
+  if (!here) setTab(done ? 'read' : tabOf(p));
+  render();
+  const li = document.querySelector(`.paper[data-id="${CSS.escape(p.id)}"]`);
+  if (!li) return;
+  li.scrollIntoView({ block: 'nearest' });
+  li.classList.add('flash');
+}
+function addPaper(meta) {
+  const dup = state.papers.find((p) =>
+    (meta.source && p.source && meta.source.type !== 'manual' &&
+      p.source.type === meta.source.type && p.source.id === meta.source.id) ||
+    norm(p.title) === norm(meta.title));
+  if (dup) {
+    reveal(dup);
+    toast(`[${keys.get(dup.id)}] is already on your list.`);
+    return;
+  }
+  const p = {
+    id: crypto.randomUUID(),
+    title: meta.title,
+    authors: meta.authors || [],
+    year: meta.year || null,
+    venue: meta.venue || '',
+    source: meta.source || { type: 'manual', id: '' },
+    url: meta.url || '',
+    pdf: meta.pdf || '',
+    categories: meta.categories || [],
+    category: meta.category || (state.query.trim() ? '' : tabCategory()), // added inside a category tab: it belongs there
+    topic: '',
+    ...(meta.pending ? { pending: true } : {}),
+    ...(meta.unresolved ? { unresolved: true } : {}),
+    tags: [],
+    status: 'queue',
+    starred: false,
+    notes: '',
+    added: new Date().toISOString(),
+  };
+  state.papers.unshift(p);
+  state.open = new Set([p.id]);
+  state.editing = p.unresolved ? p.id : null;
+  changed();
+  reveal(p);
+  toast(
+    p.pending ? 'Added. Its details will appear in about a minute.'
+      : p.unresolved ? 'Added. That link has no details to fetch, so fill them in below.'
+        : `Added [${keys.get(p.id)}] to your queue.`
+  );
+}
+function cleanTag(raw) {
+  return raw.trim().replace(/^#+/, '').toLowerCase().replace(/\s+/g, '-').replace(/,+$/, '');
+}
+function commitTag(input, refocus) {
+  const p = byId(input.closest('.paper').dataset.id);
+  const t = cleanTag(input.value);
+  if (!p || !t) return;
+  p.tags = p.tags || [];
+  if (!p.tags.includes(t)) {
+    p.tags.push(t);
+    changed();
+  }
+  render();
+  if (refocus) $(`tag-${p.id}`)?.focus();
+}
+
+function bibtex(p) {
+  const s = p.source || {};
+  const fields = [['title', p.title], ['author', (p.authors || []).join(' and ')], ['year', p.year]];
+  if (s.type === 'arxiv') {
+    fields.push(['eprint', s.id], ['archivePrefix', 'arXiv'], ['primaryClass', p.categories?.[0]]);
+  } else if (s.type === 'eprint') {
+    fields.push(['howpublished', `Cryptology {ePrint} Archive, Paper ${s.id}`]);
+  } else {
+    if (p.venue) fields.push(['howpublished', p.venue]);
+    if (s.type === 'doi') fields.push(['doi', s.id]);
+  }
+  fields.push(['url', p.url]);
+  const body = fields.filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(',\n');
+  return `@misc{${keys.get(p.id)},\n${body}\n}`;
+}
+async function copy(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(done);
+  } catch {
+    toast('Copying was blocked by the browser.');
+  }
+}
+
+/* ---------- list events ---------- */
+
+function editNotes(li, p) {
+  const slot = li.querySelector('.notes-slot');
+  slot.innerHTML = notesHTML(p, true);
+  const ta = slot.querySelector('textarea');
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; };
+  ta.addEventListener('input', () => { p.notes = ta.value; changed(); grow(); });
+  ta.addEventListener('blur', () => {
+    p.notes = ta.value.trim();
+    slot.innerHTML = notesHTML(p, false);
+    typeset(slot);
+    const label = li.querySelector('.field .label');
+    const edit = label.querySelector('button');
+    if (p.notes && !edit) label.insertAdjacentHTML('beforeend', '<button class="link" data-action="edit-notes">Edit</button>');
+    if (!p.notes && edit) edit.remove();
+  });
+  grow();
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+$('list').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const li = el.closest('.paper');
+  const p = li && byId(li.dataset.id);
+  const action = el.dataset.action;
+  if (action === 'filter-tag') {
+    state.tag = state.tag === el.dataset.tag ? null : el.dataset.tag;
+    return render();
+  }
+  if (action === 'go-tab') {
+    setTab(catTab(el.dataset.cat));
+    state.query = '';
+    $('search').value = '';
+    render();
+    return window.scrollTo({ top: 0 });
+  }
+  if (action === 'delete-category') {
+    state.categories = state.categories.filter((c) => c !== el.dataset.value);
+    delete state.topics[el.dataset.value];
+    changed();
+    return render();
+  }
+  if (!p) return;
+  if (action === 'toggle-open') {
+    // The title is plain text, so it can be selected and copied: dragging or a
+    // double-click selects, and a single click opens the paper a moment later.
+    clearTimeout(openTimer);
+    if (e.detail > 1 || String(window.getSelection())) return;
+    openTimer = setTimeout(() => toggleOpen(p), 200);
+  } else if (action === 'toggle-done') {
+    setStatus(p, p.status === 'done' ? 'queue' : 'done');
+  } else if (action === 'start') {
+    setStatus(p, 'reading');
+  } else if (action === 'status') {
+    setStatus(p, el.dataset.status);
+  } else if (action === 'set-category') {
+    p.category = p.category === el.dataset.value ? '' : el.dataset.value;
+    p.topic = '';
+    changed();
+    followPaper(p);
+    render();
+  } else if (action === 'set-topic') {
+    p.topic = p.topic === el.dataset.value ? '' : el.dataset.value;
+    changed();
+    render();
+  } else if (action === 'delete-topic') {
+    state.topics[p.category] = (state.topics[p.category] || []).filter((t) => t !== el.dataset.value);
+    changed();
+    render();
+  } else if (action === 'edit-details') {
+    state.editing = p.id;
+    state.open.add(p.id);
+    render();
+    document.querySelector('.details-form input')?.focus();
+  } else if (action === 'cancel-edit') {
+    state.editing = null;
+    render();
+  } else if (action === 'favorite') {
+    if (p.favorite) delete p.favorite;
+    else p.favorite = true;
+    changed();
+    render();
+  } else if (action === 'star') {
+    p.starred = !p.starred;
+    changed();
+    render();
+  } else if (action === 'edit-notes') {
+    editNotes(li, p);
+  } else if (action === 'remove-tag') {
+    p.tags = (p.tags || []).filter((t) => t !== el.dataset.tag);
+    changed();
+    render();
+  } else if (action === 'copy-bib') {
+    copy(bibtex(p), `Copied BibTeX for [${keys.get(p.id)}].`);
+  } else if (action === 'remove') {
+    const index = state.papers.indexOf(p);
+    state.papers.splice(index, 1);
+    state.open.delete(p.id);
+    changed();
+    render();
+    toast(`Removed [${baseKey(p)}].`, 'Undo', () => {
+      state.papers.splice(Math.min(index, state.papers.length), 0, p);
+      changed();
+      render();
+    });
+  }
+});
+function commitCategory(input) {
+  const p = byId(input.closest('.paper').dataset.id);
+  const name = input.value.trim().replace(/\s+/g, ' ');
+  if (!p || !name) return;
+  const existing = state.categories.find((c) => c.toLowerCase() === name.toLowerCase());
+  if (!existing) state.categories.push(name);
+  if (p.category !== (existing || name)) p.topic = '';
+  p.category = existing || name;
+  changed();
+  followPaper(p);
+  render();
+}
+function commitTopic(input) {
+  const p = byId(input.closest('.paper').dataset.id);
+  const name = input.value.trim().replace(/\s+/g, ' ');
+  if (!p || !p.category || !name) return;
+  const list = (state.topics[p.category] ||= []);
+  const existing = list.find((t) => t.toLowerCase() === name.toLowerCase());
+  if (!existing) list.push(name);
+  p.topic = existing || name;
+  changed();
+  render();
+}
+$('list').addEventListener('keydown', (e) => {
+  if (e.target.classList.contains('cat-input') && e.key === 'Enter') {
+    e.preventDefault();
+    return commitCategory(e.target);
+  }
+  if (e.target.classList.contains('topic-input') && e.key === 'Enter') {
+    e.preventDefault();
+    return commitTopic(e.target);
+  }
+  if (!e.target.classList.contains('tag-input')) return;
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    commitTag(e.target, true);
+  }
+});
+$('list').addEventListener('submit', (e) => {
+  if (!e.target.classList.contains('details-form')) return;
+  e.preventDefault();
+  const p = byId(e.target.closest('.paper').dataset.id);
+  const form = new FormData(e.target);
+  const text = (name) => String(form.get(name) || '').trim();
+  if (!p || !text('title')) return;
+  p.title = text('title');
+  p.authors = text('authors').split(',').map((a) => a.trim()).filter(Boolean);
+  p.year = Number(text('year')) || null;
+  p.venue = text('venue');
+  p.url = safeUrl(text('url'));
+  p.pdf = safeUrl(text('pdf'));
+  delete p.pending;
+  delete p.unresolved;
+  state.editing = null;
+  changed();
+  render();
+});
+$('list').addEventListener('input', (e) => {
+  if (e.target.classList.contains('tag-input') && e.target.value.endsWith(',')) commitTag(e.target, true);
+});
+$('list').addEventListener('change', (e) => {
+  const input = e.target;
+  if (!input.classList.contains('tag-input')) return;
+  // Picked from the suggestions: commit now. Left the field with text in it:
+  // commit a moment later, so the click that moved focus still lands.
+  if (document.activeElement === input) commitTag(input, true);
+  else setTimeout(() => input.isConnected && commitTag(input, false), 200);
+});
+
+$('views').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  setTab(b.dataset.tab);
+  state.query = '';
+  $('search').value = '';
+  render();
+  $('views').querySelector('[aria-current="true"]')?.focus();
+});
+$('filters').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  state.tag = null;
+  render();
+});
+$('search').addEventListener('input', (e) => {
+  state.query = e.target.value;
+  render();
+});
+
+/* ---------- adding ---------- */
+
+const panel = $('add-panel');
+function showPanel(html) {
+  panel.innerHTML = html;
+  panel.hidden = false;
+}
+function closePanel() {
+  panel.hidden = true;
+  panel.innerHTML = '';
+  candidates = [];
+}
+const MANUAL_LINK = '<button class="link" data-panel="manual">Add it by hand</button>';
+
+async function lookup(q) {
+  if (!LOCAL) return ReadingListLookup.lookup(q, { browser: true });
+  const res = await fetch('/api/lookup?q=' + encodeURIComponent(q));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'The lookup failed. Try again.');
+  return data;
+}
+function manualForm(title) {
+  showPanel(`<form class="manual" id="manual-form">
+    <label class="wide">Title<input id="m-title" required value="${esc(title)}"></label>
+    <label class="wide">Authors, separated by commas<input id="m-authors"></label>
+    <label>Year<input id="m-year" inputmode="numeric" pattern="[0-9]{4}"></label>
+    <label>Link<input id="m-url" type="url" placeholder="https://"></label>
+    <div class="row"><button class="btn" type="submit">Add paper</button><button class="link" type="button" data-panel="close">Cancel</button></div>
+  </form>`);
+  $(title ? 'm-authors' : 'm-title').focus();
+}
+
+$('add-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = $('add-input').value.trim();
+  if (!q) return;
+  if (!state.loaded) return showPanel('<p class="panel-note error">Your list has not loaded, so nothing can be added yet.</p>');
+  showPanel('<p class="panel-note">Looking it up…</p>');
+  $('add-button').disabled = true;
+  try {
+    const data = await lookup(q);
+    if (data.exact && data.results.length) {
+      addPaper(data.results[0]);
+      $('add-input').value = '';
+      closePanel();
+    } else if (data.results.length) {
+      candidates = data.results;
+      showPanel(
+        candidates.map((c, i) => `<button class="cand" data-cand="${i}">
+          <strong class="math">${esc(c.title)}</strong>
+          <span>${esc([authorsShort(c), c.year, sourceLabel(c)].filter(Boolean).join(' · '))}</span>
+        </button>`).join('') +
+        `<div class="panel-foot"><span>Pick the paper to add.</span>${MANUAL_LINK}<button class="link" data-panel="close">Cancel</button></div>`
+      );
+      typeset(panel);
+    } else {
+      showPanel(`<p class="panel-note">No paper found with that title on ${LOCAL ? 'arXiv, ePrint or Crossref' : 'arXiv or Crossref'}. Try the exact title or a link.</p>
+        <div class="panel-foot">${MANUAL_LINK}<button class="link" data-panel="close">Cancel</button></div>`);
+    }
+  } catch (err) {
+    showPanel(`<p class="panel-note error">${esc(err.message)}</p>
+      <div class="panel-foot">${MANUAL_LINK}<button class="link" data-panel="close">Cancel</button></div>`);
+  } finally {
+    $('add-button').disabled = false;
+  }
+});
+
+panel.addEventListener('click', async (e) => {
+  const cand = e.target.closest('[data-cand]');
+  if (cand) {
+    let meta = candidates[Number(cand.dataset.cand)];
+    if (meta.resolve) {
+      showPanel('<p class="panel-note">Fetching the details…</p>');
+      try {
+        meta = (await lookup(meta.resolve)).results[0] || meta;
+      } catch { /* keep what the search returned */ }
+    }
+    addPaper(meta);
+    $('add-input').value = '';
+    return closePanel();
+  }
+  const control = e.target.closest('[data-panel]');
+  if (!control) return;
+  if (control.dataset.panel === 'close') closePanel();
+  if (control.dataset.panel === 'manual') {
+    const q = $('add-input').value.trim();
+    manualForm(/^https?:\/\//i.test(q) ? '' : q);
+    if (/^https?:\/\//i.test(q)) $('m-url').value = q;
+  }
+});
+panel.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = $('m-title').value.trim();
+  if (!title) return;
+  const url = safeUrl($('m-url').value.trim());
+  addPaper({
+    title,
+    authors: $('m-authors').value.split(',').map((a) => a.trim()).filter(Boolean),
+    year: Number($('m-year').value) || null,
+    url,
+    pdf: /\.pdf($|[?#])/i.test(url) ? url : '',
+    source: { type: 'manual', id: '' },
+  });
+  $('add-input').value = '';
+  closePanel();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !panel.hidden) return closePanel();
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); $('search').focus(); }
+  if (e.key === 'a') { e.preventDefault(); $('add-input').focus(); }
+});
+
+/* ---------- drag to reorder ----------
+   The order of papers in papers.json is the order on screen. Dragging a row by
+   its grip moves it; in a category tab, dropping it under another topic
+   heading also files it under that topic. The Read tab (a dated log) and
+   search results are not reorderable. */
+
+let drag = null;
+const dropScope = (li) => (state.tab === 'top' ? li.parentElement : $('list'));
+
+function movePaper(p, target, after, section) {
+  if (!p || !target || p === target) return;
+  const papers = state.papers;
+  papers.splice(papers.indexOf(p), 1);
+  papers.splice(papers.indexOf(target) + (after ? 1 : 0), 0, p);
+  if (section && 'topic' in section.dataset && (p.topic || '') !== section.dataset.topic) {
+    p.topic = section.dataset.topic;
+    toast(p.topic ? `Filed under ${p.topic}.` : 'Removed from its topic.');
+  }
+  changed();
+  render();
+}
+function clearDrop() {
+  for (const el of $('list').querySelectorAll('.drop-before, .drop-after')) el.classList.remove('drop-before', 'drop-after');
+}
+function placeDrop() {
+  clearDrop();
+  let best = null;
+  let bestDistance = Infinity;
+  for (const li of dropScope(drag.li).querySelectorAll('.paper')) {
+    if (li === drag.li) continue;
+    const r = li.getBoundingClientRect();
+    const distance = drag.y < r.top ? r.top - drag.y : drag.y > r.bottom ? drag.y - r.bottom : 0;
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = { li, after: drag.y > r.top + r.height / 2 };
+    }
+  }
+  drag.target = best ? best.li : null;
+  drag.after = best ? best.after : false;
+  if (best) best.li.classList.add(best.after ? 'drop-after' : 'drop-before');
+}
+function autoScroll() {
+  if (!drag) return;
+  const edge = 70;
+  const speed = drag.y < edge ? (drag.y - edge) / 4 : drag.y > window.innerHeight - edge ? (drag.y - window.innerHeight + edge) / 4 : 0;
+  if (speed) {
+    window.scrollBy(0, speed);
+    placeDrop();
+  }
+  drag.frame = requestAnimationFrame(autoScroll);
+}
+function endDrag(commit) {
+  if (!drag) return;
+  const { id, li, target, after, frame } = drag;
+  cancelAnimationFrame(frame);
+  drag = null;
+  li.classList.remove('dragging');
+  document.body.classList.remove('is-dragging');
+  clearDrop();
+  if (commit && target) movePaper(byId(id), byId(target.dataset.id), after, target.closest('section'));
+}
+$('list').addEventListener('pointerdown', (e) => {
+  const grip = e.target.closest('.grip');
+  if (!grip || e.button > 0) return;
+  e.preventDefault();
+  try { grip.setPointerCapture(e.pointerId); } catch { /* the window listeners below still follow the pointer */ }
+  const li = grip.closest('.paper');
+  drag = { id: li.dataset.id, li, y: e.clientY, target: null, after: false, frame: 0 };
+  li.classList.add('dragging');
+  document.body.classList.add('is-dragging');
+  drag.frame = requestAnimationFrame(autoScroll);
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  drag.y = e.clientY;
+  placeDrop();
+});
+window.addEventListener('pointerup', () => endDrag(true));
+window.addEventListener('pointercancel', () => endDrag(false));
+// Keyboard: Enter or Space on a title opens the paper.
+$('list').addEventListener('keydown', (e) => {
+  if (!e.target.classList?.contains('head') || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  toggleOpen(byId(e.target.closest('.paper').dataset.id), true);
+});
+// Keyboard: with the grip focused, the arrow keys move the paper one place.
+$('list').addEventListener('keydown', (e) => {
+  const grip = e.target.closest?.('.grip');
+  if (!grip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  const li = grip.closest('.paper');
+  const rows = [...dropScope(li).querySelectorAll('.paper')];
+  const neighbour = rows[rows.indexOf(li) + (e.key === 'ArrowUp' ? -1 : 1)];
+  if (!neighbour) return;
+  const id = li.dataset.id;
+  // Crossing into the next topic lands at its near edge rather than one row in.
+  const crossing = neighbour.closest('section') !== li.closest('section');
+  movePaper(byId(id), byId(neighbour.dataset.id), (e.key === 'ArrowDown') !== crossing, neighbour.closest('section'));
+  document.querySelector(`.paper[data-id="${CSS.escape(id)}"] .grip`)?.focus();
+});
+
+try { state.tab = sessionStorage.getItem(TAB_KEY) || 'top'; } catch { /* start on the main tab */ }
+load(false);
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="typeset(document)"></script>
+</body>
+</html>
