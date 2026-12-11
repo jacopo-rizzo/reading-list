@@ -605,8 +605,26 @@ async function github(path, options) {
     cache: 'no-store',
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token()}` },
   });
-  if (res.status === 401 || res.status === 403) throw fail('auth');
+  if (res.status === 401 || res.status === 403) throw Object.assign(fail('auth'), { detail: await answer(res) });
   return res;
+}
+// What GitHub said, kept so an error can be shown in its own words: "403 Resource not accessible…".
+async function answer(res) {
+  let message = '';
+  try { message = (await res.clone().json()).message || ''; } catch { /* no JSON body */ }
+  return (res.status + ' ' + message).trim();
+}
+function githubSaid(err) {
+  const d = err && err.detail;
+  if (!d) return '';
+  const hint = /^401/.test(d)
+    ? ' The token itself is not valid: it may be mistyped, expired or revoked.'
+    : /not accessible by personal access token/i.test(d)
+      ? ' The token is valid but is not allowed to write here: under Repository access choose this repository, and set Contents to “Read and write”.'
+      : /^404/.test(d)
+        ? ' The token cannot see this repository: under Repository access choose this repository.'
+        : /rate limit/i.test(d) ? ' GitHub is limiting requests; wait a few minutes.' : '';
+  return ` GitHub answered: “${d}”.${hint}`;
 }
 
 const store = {
@@ -620,10 +638,10 @@ const store = {
       const res = await github('contents/papers.json');
       if (res.status === 404) {
         // Either there is no list yet, or the token cannot see this repository.
-        if ((await github('')).status === 404) throw fail('auth');
+        if ((await github('')).status === 404) throw Object.assign(fail('auth'), { detail: '404 Not Found' });
         return { papers: [], categories: null, topics: {}, rev: null };
       }
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) throw Object.assign(new Error(String(res.status)), { detail: await answer(res) });
       const file = await res.json();
       const content = file.content || (await (await github('git/blobs/' + file.sha)).json()).content;
       return { ...parseList(fromBase64(content)), rev: file.sha };
@@ -655,8 +673,8 @@ const store = {
       }),
     });
     if (res.status === 409 || res.status === 422) throw fail('conflict');
-    if (res.status === 404) throw fail('auth');
-    if (!res.ok) throw new Error(String(res.status));
+    if (res.status === 404) throw Object.assign(fail('auth'), { detail: await answer(res) });
+    if (!res.ok) throw Object.assign(new Error(String(res.status)), { detail: await answer(res) });
     return (await res.json()).content.sha;
   },
 };
@@ -773,14 +791,14 @@ async function save() {
     } else if (err.auth) {
       dirty = true;
       retryIn = null; // retrying cannot help until the token changes
-      setSaveStatus('Not saved. GitHub did not accept the access token for this repository. Open “GitHub connection” to replace it.', true);
+      setSaveStatus('Not saved. GitHub did not accept the access token for this repository.' + githubSaid(err) + ' Open “GitHub connection” to replace it.', true);
     } else {
       dirty = true;
       retryIn = 5000;
       setSaveStatus(
         LOCAL
           ? 'Not saved. Start the reading list again (Reading List.cmd); your changes will save once it is running.'
-          : 'Not saved yet. Check your connection; it will keep trying.',
+          : 'Not saved yet.' + (githubSaid(err) || ' Check your connection;') + ' It will keep trying.',
         true
       );
     }
@@ -909,8 +927,8 @@ $('connect-form').addEventListener('submit', async (e) => {
     tokenRejected = wasRejected;
     connectNote(
       err.auth
-        ? `GitHub did not accept that token for ${REPO.owner}/${REPO.name}. Check that the token covers this repository and that Contents is set to “Read and write”.`
-        : 'Could not reach GitHub. Check your connection and try again.',
+        ? `GitHub did not accept that token for ${REPO.owner}/${REPO.name}.` + (githubSaid(err) || ' Check that the token covers this repository and that Contents is set to “Read and write”.')
+        : err.detail ? 'GitHub returned an error.' + githubSaid(err) : 'Could not reach GitHub. Check your connection and try again.',
       true
     );
   }
