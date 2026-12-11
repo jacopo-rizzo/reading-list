@@ -48,6 +48,40 @@
   },
   "papers": [
     {
+      "id": "eb9dd219-c886-45c8-8015-0bd05d0bca2c",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": [
+        "Woosuk Kwon",
+        "Zhuohan Li",
+        "Siyuan Zhuang",
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Cody Hao Yu",
+        "Joseph E. Gonzalez",
+        "Hao Zhang",
+        "Ion Stoica"
+      ],
+      "year": 2023,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2309.06180"
+      },
+      "url": "https://arxiv.org/abs/2309.06180",
+      "pdf": "https://arxiv.org/pdf/2309.06180",
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "category": "",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-11T05:27:07.219Z"
+    },
+    {
       "id": "539eeb8d-52eb-4bac-af1d-21460edf28a7",
       "title": "The Exponential Time Hypothesis is False",
       "authors": [
