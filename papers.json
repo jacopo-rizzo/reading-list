@@ -49,8 +49,10 @@
   "papers": [
     {
       "id": "ff677073-8d2c-4598-b7c6-df963d1f3e54",
-      "title": "incompleteideas.net/IncIdeas/BitterLesson.html",
-      "authors": [],
+      "title": "Bitter Lesson",
+      "authors": [
+        "Sutton"
+      ],
       "year": null,
       "venue": "",
       "source": {
@@ -62,7 +64,6 @@
       "categories": [],
       "category": "",
       "topic": "",
-      "pending": true,
       "tags": [],
       "status": "queue",
       "starred": true,
