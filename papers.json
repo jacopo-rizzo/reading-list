@@ -48,6 +48,38 @@
   },
   "papers": [
     {
+      "id": "49ae2d32-e332-4501-9c65-13075f90ee1d",
+      "title": "The Geometry of Refusal in Large Language Models: Concept Cones and Representational Independence",
+      "authors": [
+        "Tom Wollschläger",
+        "Jannes Elstner",
+        "Simon Geisler",
+        "Vincent Cohen-Addad",
+        "Stephan Günnemann",
+        "Johannes Gasteiger"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "source": {
+        "type": "arxiv",
+        "id": "2502.17420"
+      },
+      "url": "https://arxiv.org/abs/2502.17420",
+      "pdf": "https://arxiv.org/pdf/2502.17420",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "category": "",
+      "topic": "",
+      "tags": [],
+      "status": "queue",
+      "starred": false,
+      "notes": "",
+      "added": "2026-12-12T01:49:08.353Z"
+    },
+    {
       "id": "ff677073-8d2c-4598-b7c6-df963d1f3e54",
       "title": "Bitter Lesson",
       "authors": [
